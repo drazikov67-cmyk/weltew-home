@@ -389,7 +389,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.
 let cur='bed';
 function renderGrid(f){
   const g=document.getElementById('grid');
-  g.innerHTML=MODELS.filter(m=>m.t===f).map(m=>`<article class="card"><div class="ph"><img loading="lazy" src="${U+m.img}" alt="Weltew ${m.n}"></div><div class="bd"><div class="tp">${tr(f==='bed'?'c_bed_s':f==='sofa'?'c_sofa_s':'c_tv_s')}</div><h3>${m.n}</h3><div class="pr">${tr('card_from')}: <b>${FROM[f]} ${tr('dan')}</b></div><button data-m="${m.n}" data-ty="${f}">${tr('card_btn')} →</button></div></article>`).join('');
+  g.innerHTML=MODELS.filter(m=>m.t===f).map(m=>`<article class="card"><div class="ph"><img loading="lazy" src="${U+m.img}" alt="Weltew ${m.n}"></div><div class="bd"><div class="tp">${tr(f==='bed'?'c_bed_s':f==='sofa'?'c_sofa_s':'c_tv_s')}</div><h3>${m.n}</h3><button data-m="${m.n}" data-ty="${f}">${tr('card_btn')} →</button></div></article>`).join('');
   g.querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.dataset.ty,b.dataset.m));
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');cur=t.dataset.f;renderGrid(cur)});
